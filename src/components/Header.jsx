@@ -38,31 +38,31 @@ export default function Header() {
     ["Cryotherapy Equipment", "/machine-technology/cryotherapy"],
   ];
 
-  const links = [
-    ["Home", "/"],
-    ["About", "/about"],
-    ["Services", "/services"],
-    ["Blog", "/blog"],
-    ["Portfolio", "/portfolio"],
-    ["Machine & Technology", "/machine-technology"],
-    ["Contact Us", "/contact"],
-  ];
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setOpenDropdown("");
+  };
 
-  const dropdownLinks = (items) =>
+  const renderDropdown = (items) =>
     items.map(([name, url]) => (
-      <a href={url} key={url}>{name}</a>
+      <a href={url} key={url} onClick={closeMenu}>
+        <span>{name}</span>
+        <span className="clinic-arrow">→</span>
+      </a>
     ));
 
   return (
     <>
       <style>{`
-        * { box-sizing: border-box; }
+        .clinic-header, .clinic-header * {
+          box-sizing: border-box;
+        }
 
         .clinic-header {
           width: 100%;
           background: #080808;
-          color: #fff;
-          border-bottom: 1px solid #b99750;
+          color: white;
+          border-bottom: 1px solid rgba(201,165,91,.5);
           position: relative;
           z-index: 1000;
           font-family: Arial, sans-serif;
@@ -89,6 +89,12 @@ export default function Header() {
           width: 76px;
           height: 76px;
           object-fit: contain;
+          transition: transform .4s ease, filter .4s ease;
+        }
+
+        .clinic-logo:hover img {
+          transform: scale(1.08) rotate(-2deg);
+          filter: drop-shadow(0 0 9px rgba(215,181,109,.65));
         }
 
         .clinic-logo-text h2 {
@@ -96,6 +102,11 @@ export default function Header() {
           font-size: 21px;
           letter-spacing: 1px;
           color: #d7b56d;
+          transition: letter-spacing .3s ease;
+        }
+
+        .clinic-logo:hover h2 {
+          letter-spacing: 1.7px;
         }
 
         .clinic-logo-text p {
@@ -106,17 +117,35 @@ export default function Header() {
         }
 
         .clinic-book {
-          background: #c6a15a;
-          color: #080808;
-          padding: 13px 24px;
-          border-radius: 3px;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          background: linear-gradient(110deg,#b58a43,#e7cb86,#b58a43);
+          background-size: 200% 100%;
+          color: #090909;
+          padding: 14px 23px;
+          border: 1px solid #e5c77d;
+          border-radius: 4px;
           text-decoration: none;
+          font-size: 14px;
           font-weight: bold;
-          transition: .3s;
+          transition: all .35s ease;
+          box-shadow: 0 3px 12px rgba(201,165,91,.12);
+        }
+
+        .clinic-book span {
+          display: inline-block;
+          transition: transform .3s ease;
         }
 
         .clinic-book:hover {
-          background: #fff;
+          background-position: right center;
+          transform: translateY(-4px);
+          box-shadow: 0 8px 25px rgba(215,181,109,.35);
+        }
+
+        .clinic-book:hover span {
+          transform: translateX(5px);
         }
 
         .clinic-nav {
@@ -128,21 +157,40 @@ export default function Header() {
           border-top: 1px solid #282828;
         }
 
-        .clinic-nav a,
+        .clinic-nav > a,
         .clinic-drop-btn {
-          color: #fff;
+          position: relative;
+          color: #f5f5f5;
           text-decoration: none;
           font-size: 14px;
           background: none;
           border: none;
           cursor: pointer;
           font-weight: 500;
-          transition: .3s;
+          padding: 8px 0;
+          transition: color .3s ease;
         }
 
-        .clinic-nav a:hover,
+        .clinic-nav > a::after,
+        .clinic-drop-btn::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          width: 0;
+          height: 2px;
+          background: #d7b56d;
+          transition: width .3s ease;
+        }
+
+        .clinic-nav > a:hover,
         .clinic-drop-btn:hover {
           color: #d7b56d;
+        }
+
+        .clinic-nav > a:hover::after,
+        .clinic-drop-btn:hover::after {
+          width: 100%;
         }
 
         .clinic-dropdown {
@@ -150,62 +198,85 @@ export default function Header() {
         }
 
         .clinic-dropdown-menu {
-          display: none;
+          display: block;
+          visibility: hidden;
+          opacity: 0;
+          transform: translateY(12px);
+          pointer-events: none;
           position: absolute;
-          top: 28px;
+          top: 100%;
           left: 0;
-          width: 260px;
+          width: 275px;
           max-height: 370px;
           overflow-y: auto;
           background: #111;
-          border: 1px solid #b99750;
-          box-shadow: 0 10px 25px #0008;
+          border: 1px solid rgba(215,181,109,.65);
+          box-shadow: 0 12px 30px rgba(0,0,0,.5);
           padding: 8px 0;
+          transition: opacity .25s ease, transform .25s ease, visibility .25s;
         }
 
-        .clinic-dropdown:hover .clinic-dropdown-menu {
-          display: block;
+        .clinic-dropdown:hover .clinic-dropdown-menu,
+        .clinic-dropdown:focus-within .clinic-dropdown-menu {
+          visibility: visible;
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: auto;
         }
 
         .clinic-dropdown-menu a {
-          display: block;
-          padding: 11px 16px;
-          border-bottom: 1px solid #292929;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 16px;
+          color: #eee;
+          text-decoration: none;
+          border-bottom: 1px solid #242424;
           font-size: 13px;
+          transition: background .25s ease, color .25s ease, padding .25s ease;
         }
 
         .clinic-dropdown-menu a:hover {
-          background: #242018;
+          background: #292319;
+          color: #e4c47c;
+          padding-left: 23px;
+        }
+
+        .clinic-arrow {
+          color: #d7b56d;
+          opacity: 0;
+          transform: translateX(-5px);
+          transition: all .25s ease;
+        }
+
+        .clinic-dropdown-menu a:hover .clinic-arrow {
+          opacity: 1;
+          transform: translateX(0);
         }
 
         .clinic-mobile-btn {
           display: none;
-          background: none;
+          background: transparent;
           color: #d7b56d;
           border: 1px solid #b99750;
-          font-size: 25px;
+          font-size: 24px;
           padding: 5px 12px;
           cursor: pointer;
+          border-radius: 3px;
         }
 
         @media (max-width: 900px) {
-          .clinic-top { padding: 12px 4%; }
           .clinic-nav { gap: 15px; }
-          .clinic-nav a,
+          .clinic-nav > a,
           .clinic-drop-btn { font-size: 12px; }
         }
 
         @media (max-width: 700px) {
-          .clinic-top { min-height: 80px; }
-          .clinic-logo img {
-            width: 55px;
-            height: 55px;
-          }
+          .clinic-top { min-height: 80px; padding: 10px 4%; }
+          .clinic-logo img { width: 55px; height: 55px; }
           .clinic-logo-text h2 { font-size: 15px; }
-          .clinic-logo-text p {
-            font-size: 9px;
-            letter-spacing: 1px;
-          }
+          .clinic-logo-text p { font-size: 9px; letter-spacing: 1px; }
           .clinic-book { display: none; }
           .clinic-mobile-btn { display: block; }
 
@@ -231,17 +302,34 @@ export default function Header() {
 
           .clinic-dropdown-menu {
             display: none;
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
             position: static;
             width: 100%;
-            max-height: 220px;
-            box-shadow: none;
+            max-height: 0;
+            transform: none;
+            overflow: hidden;
             border: none;
-            border-left: 2px solid #b99750;
-            padding-left: 10px;
+            box-shadow: none;
+            padding: 0;
+            transition: max-height .35s ease;
           }
 
           .clinic-dropdown.mobile-open .clinic-dropdown-menu {
             display: block;
+            max-height: 300px;
+            overflow-y: auto;
+            border-left: 2px solid #b99750;
+            padding-left: 10px;
+          }
+
+          .clinic-dropdown-menu a { font-size: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .clinic-header *, .clinic-header *::before, .clinic-header *::after {
+            transition: none !important;
           }
         }
       `}</style>
@@ -251,7 +339,7 @@ export default function Header() {
           <a href="/" className="clinic-logo">
             <img
               src="https://kommodo.ai/i/4PK5Cc8S0rQV65ZU3u45"
-              alt="Clinic Logo"
+              alt="Dr. Hemlata Yadav Clinic Logo"
             />
             <div className="clinic-logo-text">
               <h2>DR. HEMLATA YADAV</h2>
@@ -260,53 +348,55 @@ export default function Header() {
           </a>
 
           <a href="/contact" className="clinic-book">
-            Book Appointment
+            Book Appointment <span>→</span>
           </a>
 
           <button
             className="clinic-mobile-btn"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             {menuOpen ? "✕" : "☰"}
           </button>
         </div>
 
         <nav className={`clinic-nav ${menuOpen ? "open" : ""}`}>
-          <a href="/" onClick={() => setMenuOpen(false)}>Home</a>
-          <a href="/about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="/" onClick={closeMenu}>Home</a>
+          <a href="/about" onClick={closeMenu}>About</a>
 
           <div className={`clinic-dropdown ${openDropdown === "services" ? "mobile-open" : ""}`}>
             <button
               className="clinic-drop-btn"
               onClick={() => setOpenDropdown(openDropdown === "services" ? "" : "services")}
+              aria-expanded={openDropdown === "services"}
             >
               Services ▾
             </button>
             <div className="clinic-dropdown-menu">
-              {dropdownLinks(services)}
+              {renderDropdown(services)}
             </div>
           </div>
 
-          <a href="/blog" onClick={() => setMenuOpen(false)}>Blog</a>
-          <a href="/portfolio" onClick={() => setMenuOpen(false)}>Portfolio</a>
+          <a href="/blog" onClick={closeMenu}>Blog</a>
+          <a href="/portfolio" onClick={closeMenu}>Portfolio</a>
 
           <div className={`clinic-dropdown ${openDropdown === "machines" ? "mobile-open" : ""}`}>
             <button
               className="clinic-drop-btn"
               onClick={() => setOpenDropdown(openDropdown === "machines" ? "" : "machines")}
+              aria-expanded={openDropdown === "machines"}
             >
               Machine & Technology ▾
             </button>
             <div className="clinic-dropdown-menu">
-              {dropdownLinks(machines)}
+              {renderDropdown(machines)}
             </div>
           </div>
 
-          <a href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</a>
+          <a href="/contact" onClick={closeMenu}>Contact Us</a>
         </nav>
       </header>
     </>
   );
 }
-
