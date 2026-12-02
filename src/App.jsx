@@ -1,107 +1,146 @@
 
 function App() {
   const menu = [
-    "Home",
-    "About",
-    "Services",
-    "Blog",
-    "Portfolio",
-    "Machine & Technology",
-    "Contact Us"
+    { name: "Home", id: "home" },
+    { name: "About", id: "about" },
+    { name: "Services", id: "services" },
+    { name: "Blog", id: "blog" },
+    { name: "Portfolio", id: "portfolio" },
+    { name: "Machine & Technology", id: "machine-and-technology" },
+    { name: "Contact Us", id: "contact-us" }
+  ];
+
+  const services = [
+    "Acne Care",
+    "Pigmentation Care",
+    "Hair Fall Care",
+    "Nail Care"
   ];
 
   return (
     <>
-      <header>
-        <div className="logo">
-          DR. HEMLATA YADAV
-          <small>SKIN & HAIR CLINIC</small>
-        </div>
+      <header className="site-header">
+        <a href="#home" className="brand">
+          <img
+            src="/download%20(1).jpg"
+            alt="Dr. Hemlata Yadav Clinic Logo"
+          />
+          <span>
+            <strong>DR. HEMLATA YADAV</strong>
+            <small>SKIN & HAIR CLINIC</small>
+          </span>
+        </a>
 
-        <nav>
+        <nav className="main-nav">
           {menu.map((item) => (
-            <a
-              key={item}
-              href={
-                item === "Home"
-                  ? "#home"
-                  : "#" + item.toLowerCase().replaceAll(" ", "-").replace("&", "and")
-              }
-            >
-              {item}
+            <a key={item.id} href={`#${item.id}`}>
+              {item.name}
             </a>
           ))}
         </nav>
 
-        <a className="book-btn" href="#contact-us">
+        <a href="#contact-us" className="gold-btn">
           Book Appointment
         </a>
       </header>
 
       <main>
-        <section className="hero" id="home">
-          <div>
-            <p className="tag">WELCOME TO DR. HEMLATA YADAV CLINIC</p>
-            <h1>Healthy Skin.<br />Beautiful Confidence.</h1>
+        <section className="hero-section" id="home">
+          <div className="hero-content">
+            <p className="gold-label">WELCOME TO OUR CLINIC</p>
+            <h1>
+              Your Skin.
+              <br />
+              Your Beauty.
+              <br />
+              Your Confidence.
+            </h1>
             <p>
               Personalised consultations for skin, hair and nail
               care at Ateli Mandi, Haryana.
             </p>
-            <a className="book-btn" href="#contact-us">
+            <a href="#contact-us" className="gold-btn">
               Book Your Consultation →
             </a>
           </div>
 
-          <div className="hero-image">
-            <span>DR.</span>
-            <h2>Dr. Hemlata Yadav</h2>
-            <p>Skin & Hair Doctor | BAMS, CADC</p>
+          <div className="hero-logo">
+            <img
+              src="/download%20(1).jpg"
+              alt="Dr. Hemlata Yadav Skin and Hair Clinic"
+            />
           </div>
         </section>
 
-        <section id="about">
-          <p className="tag">ABOUT THE DOCTOR</p>
+        <section className="content-section" id="about">
+          <p className="gold-label">ABOUT THE DOCTOR</p>
           <h2>Meet Dr. Hemlata Yadav</h2>
-          <p>Personalised skin, hair and nail care consultations.</p>
+          <div className="gold-line"></div>
+          <p>
+            Dr. Hemlata Yadav | BAMS, CADC
+          </p>
+          <p>
+            Personalised consultations for skin, hair and nail care.
+          </p>
         </section>
 
-        <section id="services">
-          <p className="tag">OUR SERVICES</p>
+        <section className="content-section dark-section" id="services">
+          <p className="gold-label">WHAT WE OFFER</p>
           <h2>Skin, Hair & Nail Care</h2>
-          <div className="cards">
-            <article>Acne Care</article>
-            <article>Pigmentation Care</article>
-            <article>Hair Fall Care</article>
-            <article>Nail Care</article>
+          <div className="gold-line"></div>
+
+          <div className="service-grid">
+            {services.map((service) => (
+              <article className="service-card" key={service}>
+                <span>✦</span>
+                <h3>{service}</h3>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section id="blog">
-          <p className="tag">OUR BLOG</p>
-          <h2>Skin & Hair Care Insights</h2>
-          <p>Helpful articles and educational information coming soon.</p>
+        <section className="content-section" id="blog">
+          <p className="gold-label">KNOW MORE</p>
+          <h2>Skin & Hair Care Blog</h2>
+          <div className="gold-line"></div>
+          <p>
+            Educational articles and helpful skin and hair care
+            information coming soon.
+          </p>
         </section>
 
-        <section id="portfolio">
-          <p className="tag">OUR PORTFOLIO</p>
+        <section className="content-section dark-section" id="portfolio">
+          <p className="gold-label">OUR PORTFOLIO</p>
           <h2>Clinic Gallery</h2>
-          <p>Clinic and treatment-related photographs coming soon.</p>
+          <div className="gold-line"></div>
+          <p>
+            Clinic photographs and portfolio updates coming soon.
+          </p>
         </section>
 
-        <section id="machine-and-technology">
-          <p className="tag">MACHINE & TECHNOLOGY</p>
-          <h2>Modern Clinic Technology</h2>
-          <p>Explore the machines and equipment available at our clinic.</p>
+        <section
+          className="content-section"
+          id="machine-and-technology"
+        >
+          <p className="gold-label">MACHINE & TECHNOLOGY</p>
+          <h2>Our Clinic Technology</h2>
+          <div className="gold-line"></div>
+          <p>
+            Information about clinic machines and equipment
+            will be added here.
+          </p>
         </section>
 
-        <section id="contact-us">
-          <p className="tag">CONTACT US</p>
+        <section className="contact-section" id="contact-us">
+          <p className="gold-label">GET IN TOUCH</p>
           <h2>Visit Our Clinic</h2>
-          <p>Dr. Hemlata Yadav Skin Clinic</p>
+          <div className="gold-line"></div>
+          <p>Dr. Hemlata Yadav Skin & Hair Clinic</p>
           <p>Ateli Mandi, Haryana – 123021</p>
           <p>Clinic timings: Please contact to confirm.</p>
+
           <a
-            className="book-btn"
+            className="gold-btn"
             href="https://www.instagram.com/dr._hemlata_yadav/"
             target="_blank"
             rel="noreferrer"
@@ -111,8 +150,10 @@ function App() {
         </section>
       </main>
 
-      <footer>
-        © 2026 Dr. Hemlata Yadav Skin & Hair Clinic
+      <footer className="site-footer">
+        <img src="/download%20(1).jpg" alt="Clinic Logo" />
+        <p>DR. HEMLATA YADAV | SKIN & HAIR CLINIC</p>
+        <small>© 2026 All Rights Reserved.</small>
       </footer>
     </>
   );
