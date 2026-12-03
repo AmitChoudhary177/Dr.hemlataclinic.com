@@ -338,7 +338,7 @@ export default function Header() {
         <div className="clinic-top">
           <a href="/" className="clinic-logo">
             <img
-              src="https://kommodo.ai/i/4PK5Cc8S0rQV65ZU3u45"
+              src=src="/download%20(1).jpg"
               alt="Dr. Hemlata Yadav Clinic Logo"
             />
             <div className="clinic-logo-text">
