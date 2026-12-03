@@ -338,7 +338,7 @@ export default function Header() {
         <div className="clinic-top">
           <a href="/" className="clinic-logo">
             <img
-              src=src="/download%20(1).jpg"
+              src="/download%20(1).jpg"
               alt="Dr. Hemlata Yadav Clinic Logo"
             />
             <div className="clinic-logo-text">
