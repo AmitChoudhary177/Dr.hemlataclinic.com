@@ -10,11 +10,11 @@ export default function App() {
 
   let Page = Home;
 
-  if (path === "/about") {
+  if (path === "/about" || path === "/about/") {
     Page = About;
   }
 
-  if (path === "/services") {
+  if (path === "/services" || path === "/services/") {
     Page = Services;
   }
 
