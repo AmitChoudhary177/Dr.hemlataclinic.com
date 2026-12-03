@@ -18,6 +18,9 @@ export default function App() {
   if (path === "/services" || path === "/services/") {
     Page = Services;
   }
+  if (path === "/services/acne-care" || path === "/services/acne-care/") {
+  Page = AcneCare;
+}
 
   return (
     <>
