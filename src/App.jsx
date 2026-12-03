@@ -6,6 +6,18 @@ import About from "./pages/About.jsx";
 import Services from "./pages/Services.jsx";
 
 export default function App() {
+  const path = window.location.pathname;
+
+  let Page = Home;
+
+  if (path === "/about") {
+    Page = About;
+  }
+
+  if (path === "/services") {
+    Page = Services;
+  }
+
   return (
     <>
       <style>{`
@@ -38,7 +50,7 @@ export default function App() {
       `}</style>
 
       <Header />
-      <Home />
+      <Page />
     </>
   );
 }
