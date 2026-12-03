@@ -435,13 +435,10 @@ export default function About() {
 
             <div className="about-photo-frame">
               <img
-                className="about-photo"
-                src="/doctor-photo.png"
-                alt="Dr. Hemlata Yadav"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
-              />
+  className="about-photo"
+  src="/doctor-photo.png"
+  alt="Dr. Hemlata Yadav"
+/>
               <div className="about-photo-label">
                 <strong>Dr. Hemlata Yadav</strong>
                 Skin & Hair Care
