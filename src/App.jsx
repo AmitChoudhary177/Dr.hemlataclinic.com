@@ -4,6 +4,7 @@ import Header from "./components/Header.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Services from "./pages/Services.jsx";
+import AcneCare from "./pages/services/AcneCare.jsx";
 
 export default function App() {
   const path = window.location.pathname;
