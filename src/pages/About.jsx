@@ -3,483 +3,409 @@ import React from "react";
 
 export default function About() {
   const treatments = [
-    {
-      icon: "✦",
-      title: "Acne & Pimple Care",
-      desc: "Personalized care for acne, pimples and related skin concerns."
-    },
-    {
-      icon: "◇",
-      title: "Pigmentation Care",
-      desc: "Care options for pigmentation, uneven skin tone and dark spots."
-    },
-    {
-      icon: "♡",
-      title: "Hair Fall Treatment",
-      desc: "Consultation and care for hair fall and scalp-related concerns."
-    },
-    {
-      icon: "✧",
-      title: "Laser Treatments",
-      desc: "Advanced laser-based aesthetic treatment options."
-    },
-    {
-      icon: "❋",
-      title: "Chemical Peels",
-      desc: "Skin care treatments designed around individual skin needs."
-    },
-    {
-      icon: "❀",
-      title: "PRP & Anti-Aging",
-      desc: "Aesthetic care options including PRP and anti-aging treatments."
-    },
-    {
-      icon: "◈",
-      title: "Nail Care",
-      desc: "Consultation for nail health and related concerns."
-    },
-    {
-      icon: "◎",
-      title: "Skin Consultation",
-      desc: "Guidance for understanding your skin and choosing suitable care."
-    }
+    ["✨", "Acne & Pimple Care", "Personalized care for acne, pimples and acne marks."],
+    ["🌸", "Pigmentation Care", "Treatment options for dark spots and uneven skin tone."],
+    ["💆‍♀️", "Hair Fall Treatment", "Consultation and care for hair fall concerns."],
+    ["💎", "Laser Treatments", "Laser treatment options based on individual needs."],
+    ["🧖‍♀️", "Chemical Peels", "Skin care options for texture and appearance."],
+    ["🌿", "PRP Treatment", "Personalized consultation for suitable PRP options."],
+    ["💅", "Nail Care", "Care and consultation for nail health concerns."],
+    ["💖", "Anti-Aging Care", "Skin care options for fine lines and ageing concerns."]
   ];
 
   const features = [
-    ["01", "Personalized Care", "Care guidance based on individual skin and hair concerns."],
-    ["02", "Skin & Hair Focus", "A dedicated focus on skin, hair and nail care."],
-    ["03", "Modern Treatment Options", "Advanced aesthetic and treatment options under one roof."]
+    ["01", "Personalized Attention", "Care and consultation based on individual needs."],
+    ["02", "Skin & Hair Focus", "A range of skin, hair and nail care services."],
+    ["03", "Treatment Guidance", "Understand suitable options before starting treatment."]
   ];
 
   return (
     <>
       <style>{`
         .about-page {
+          background: #fffdf9;
+          color: #28221b;
           font-family: Arial, sans-serif;
-          color: #29251f;
-          background: #fff;
           overflow: hidden;
         }
 
         .about-page * { box-sizing: border-box; }
 
-        .about-hero {
-          position: relative;
-          min-height: 470px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          text-align: center;
-          padding: 85px 20px;
-          background:
-            radial-gradient(circle at 15% 20%, rgba(199,160,94,.16), transparent 30%),
-            radial-gradient(circle at 85% 80%, rgba(199,160,94,.13), transparent 30%),
-            linear-gradient(125deg,#090909,#211d17,#090909);
-          color: white;
+        .about-wrap {
+          max-width: 1160px;
+          margin: auto;
+          padding-left: 24px;
+          padding-right: 24px;
         }
 
-        .about-hero::before,
-        .about-hero::after {
+        .about-hero {
+          background: #211a14;
+          color: white;
+          padding: 65px 0;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .about-hero:before {
           content: "";
           position: absolute;
-          width: 230px;
-          height: 230px;
-          border: 1px solid rgba(219,184,119,.25);
+          width: 380px;
+          height: 380px;
+          border: 1px solid rgba(218,180,120,.18);
           border-radius: 50%;
-          animation: aboutOrbit 12s linear infinite;
+          right: -100px;
+          top: -190px;
+          box-shadow: 0 0 0 35px rgba(218,180,120,.035),
+                      0 0 0 70px rgba(218,180,120,.025);
         }
 
-        .about-hero::before { top: -110px; left: -70px; }
-        .about-hero::after {
-          bottom: -120px;
-          right: -70px;
-          animation-direction: reverse;
-        }
-
-        @keyframes aboutOrbit {
-          to { transform: rotate(360deg); }
-        }
-
-        @keyframes aboutFade {
-          from { opacity: 0; transform: translateY(28px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes aboutFloat {
-          0%,100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-
-        .about-hero-inner {
+        .about-hero-grid {
+          display: grid;
+          grid-template-columns: 1.05fr .95fr;
+          align-items: center;
+          gap: 55px;
           position: relative;
-          z-index: 2;
-          max-width: 850px;
-          animation: aboutFade 1s ease both;
+          z-index: 1;
         }
 
-        .about-tag {
-          display: inline-block;
-          border: 1px solid #b9975b;
-          color: #e5c98e;
-          border-radius: 30px;
-          padding: 9px 19px;
-          font-size: 12px;
+        .about-eyebrow {
+          color: #d6b47d;
+          font-size: 11px;
           letter-spacing: 3px;
-          margin-bottom: 22px;
+          font-weight: bold;
         }
 
         .about-hero h1 {
           font-family: Georgia, serif;
-          font-size: clamp(38px,6vw,67px);
+          font-size: clamp(38px, 5vw, 58px);
+          line-height: 1.12;
+          margin: 20px 0;
           font-weight: 500;
-          line-height: 1.15;
-          margin: 0 0 20px;
-          color: #fff;
         }
 
-        .about-hero h1 span { color: #d9b878; }
+        .about-hero h1 span { color: #d8b77f; }
 
         .about-hero p {
-          color: #dedbd4;
-          font-size: 17px;
+          color: #ddd1c2;
           line-height: 1.9;
-          max-width: 690px;
-          margin: auto;
+          font-size: 14px;
+          max-width: 490px;
         }
 
-        .about-hero-buttons {
+        .about-buttons {
           display: flex;
-          justify-content: center;
-          gap: 15px;
+          gap: 13px;
           flex-wrap: wrap;
-          margin-top: 32px;
+          margin-top: 27px;
         }
 
         .about-btn {
-          display: inline-block;
-          padding: 15px 27px;
-          border-radius: 4px;
+          padding: 13px 22px;
+          background: #d5b27a;
+          color: #211a14;
           text-decoration: none;
-          font-size: 14px;
+          border-radius: 4px;
+          font-size: 13px;
           font-weight: bold;
-          transition: .3s ease;
-        }
-
-        .about-btn-gold {
-          background: linear-gradient(120deg,#b58a45,#ead09a);
-          color: #17130d;
-        }
-
-        .about-btn-outline {
-          color: white;
-          border: 1px solid #c8a568;
+          transition: .3s;
         }
 
         .about-btn:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 10px 25px rgba(202,164,94,.22);
+          background: white;
+          transform: translateY(-4px);
         }
 
-        .about-container {
-          max-width: 1160px;
-          padding: 85px 25px;
+        .about-btn-outline {
+          background: transparent;
+          border: 1px solid #c9a66e;
+          color: white;
+        }
+
+        .about-photo-frame {
+          position: relative;
+          max-width: 390px;
+          margin: auto;
+          padding: 12px;
+          border: 1px solid rgba(215,180,125,.65);
+          border-radius: 190px 190px 12px 12px;
+          animation: aboutFloat 5s ease-in-out infinite;
+        }
+
+        .about-photo {
+          width: 100%;
+          height: 390px;
+          display: block;
+          object-fit: cover;
+          object-position: center top;
+          border-radius: 180px 180px 8px 8px;
+          background: #514333;
+        }
+
+        .about-photo-label {
+          position: absolute;
+          bottom: 25px;
+          left: -20px;
+          background: #fffaf1;
+          color: #32271c;
+          padding: 14px 19px;
+          border-left: 3px solid #c59d61;
+          box-shadow: 0 8px 25px #0003;
+          font-size: 12px;
+          line-height: 1.6;
+        }
+
+        .about-photo-label strong {
+          display: block;
+          font-family: Georgia, serif;
+          font-size: 15px;
+        }
+
+        .about-intro {
+          padding-top: 75px;
+          padding-bottom: 70px;
+        }
+
+        .about-section-title {
+          text-align: center;
+          margin-bottom: 38px;
+        }
+
+        .about-section-title span {
+          color: #aa8149;
+          font-size: 11px;
+          font-weight: bold;
+          letter-spacing: 3px;
+        }
+
+        .about-section-title h2 {
+          font-family: Georgia, serif;
+          font-size: clamp(27px, 4vw, 38px);
+          font-weight: 500;
+          margin: 12px 0;
+        }
+
+        .about-section-title p {
+          color: #777067;
+          font-size: 14px;
+          line-height: 1.8;
+          max-width: 650px;
           margin: auto;
         }
 
-        .about-doctor-grid {
+        .about-doctor-card {
           display: grid;
-          grid-template-columns: .85fr 1.15fr;
-          gap: 65px;
+          grid-template-columns: .8fr 1.2fr;
+          gap: 35px;
           align-items: center;
+          background: #f7f1e8;
+          padding: 35px;
+          border-radius: 12px;
         }
 
-        .about-doctor-visual {
-          min-height: 430px;
-          position: relative;
-          background: linear-gradient(145deg,#e9dfce,#f8f5ef);
-          border-radius: 8px;
+        .about-doctor-mark {
+          background: #30251c;
+          color: #d8b77f;
+          min-height: 210px;
           display: flex;
           align-items: center;
           justify-content: center;
-          overflow: hidden;
-          animation: aboutFloat 6s ease-in-out infinite;
-        }
-
-        .about-doctor-visual::before {
-          content: "";
-          position: absolute;
-          width: 290px;
-          height: 290px;
-          border: 1px solid rgba(157,119,58,.4);
-          border-radius: 50%;
-        }
-
-        .about-doctor-visual::after {
-          content: "";
-          position: absolute;
-          width: 240px;
-          height: 240px;
-          border: 1px solid rgba(157,119,58,.25);
-          border-radius: 50%;
-        }
-
-        .about-doctor-placeholder {
-          position: relative;
-          z-index: 2;
+          flex-direction: column;
+          border-radius: 8px;
           text-align: center;
-          color: #8f6b36;
-          padding: 25px;
         }
 
-        .about-doctor-placeholder strong {
-          display: block;
+        .about-doctor-mark span { font-size: 45px; }
+
+        .about-doctor-mark strong {
           font-family: Georgia, serif;
-          font-size: 30px;
+          font-size: 20px;
+          margin-top: 12px;
+        }
+
+        .about-doctor-mark small {
+          color: #e5d7c4;
+          margin-top: 7px;
+        }
+
+        .about-doctor-info h3 {
+          font-family: Georgia, serif;
+          font-size: 27px;
           font-weight: 500;
-          margin-bottom: 10px;
+          margin: 10px 0;
         }
 
-        .about-doctor-placeholder span {
-          font-size: 12px;
-          letter-spacing: 3px;
+        .about-doctor-info p {
+          color: #70675d;
+          font-size: 14px;
+          line-height: 1.9;
         }
 
-        .about-section-label {
-          color: #a47c3b;
+        .about-qualification {
+          display: inline-block;
+          margin: 7px 0 13px;
+          padding: 8px 13px;
+          background: white;
+          color: #9a713b;
+          border: 1px solid #e7d8c0;
+          border-radius: 4px;
           font-size: 12px;
-          letter-spacing: 3px;
           font-weight: bold;
         }
 
-        .about-doctor-content h2 {
-          font-family: Georgia, serif;
-          font-size: clamp(32px,4vw,44px);
-          font-weight: 500;
-          margin: 15px 0 10px;
-          color: #242019;
-        }
-
-        .about-doctor-content h3 {
-          font-size: 15px;
-          color: #a47c3b;
-          letter-spacing: 1px;
-          margin-bottom: 24px;
-        }
-
-        .about-doctor-content p {
-          color: #69645c;
-          line-height: 1.95;
-          font-size: 15px;
-          margin-bottom: 15px;
-        }
-
-        .about-doctor-line {
-          width: 65px;
-          height: 3px;
-          background: #c19a5b;
-          margin: 22px 0;
-        }
-
         .about-clinic {
-          background: #f8f6f1;
+          background: #211a14;
+          color: white;
+          padding: 65px 0;
         }
 
-        .about-clinic-inner {
-          max-width: 1000px;
-          margin: auto;
-          text-align: center;
-          padding: 75px 25px;
+        .about-clinic .about-section-title h2 { color: white; }
+        .about-clinic .about-section-title p { color: #d0c2b0; }
+
+        .about-features {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 18px;
         }
 
-        .about-clinic h2,
-        .about-treatments h2,
-        .about-features h2 {
+        .about-feature {
+          padding: 25px;
+          border: 1px solid #574431;
+          border-radius: 9px;
+          transition: .3s;
+        }
+
+        .about-feature:hover {
+          transform: translateY(-7px);
+          background: #30251c;
+          border-color: #d4ae72;
+        }
+
+        .about-feature span {
+          color: #d8b77f;
           font-family: Georgia, serif;
-          font-size: clamp(30px,4vw,43px);
-          font-weight: 500;
-          margin: 15px 0 20px;
-          color: #26221c;
+          font-size: 27px;
         }
 
-        .about-clinic p {
-          color: #686259;
+        .about-feature h3 {
           font-size: 16px;
-          line-height: 1.95;
-          max-width: 820px;
-          margin: auto;
+          margin: 15px 0 9px;
         }
 
-        .about-clinic-highlight {
-          color: #a47c3b;
-          font-family: Georgia, serif;
-          font-size: 25px;
-          margin-top: 25px;
+        .about-feature p {
+          color: #d0c2b0;
+          font-size: 13px;
+          line-height: 1.8;
         }
 
         .about-treatments {
-          max-width: 1160px;
-          margin: auto;
-          padding: 85px 25px;
-          text-align: center;
-        }
-
-        .about-treatment-intro {
-          max-width: 650px;
-          margin: 0 auto 40px;
-          color: #716b62;
-          line-height: 1.8;
+          padding-top: 75px;
+          padding-bottom: 75px;
         }
 
         .about-treatment-grid {
           display: grid;
-          grid-template-columns: repeat(4,1fr);
-          gap: 19px;
-          text-align: left;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 17px;
         }
 
-        .about-treatment-card {
+        .about-treatment {
           background: white;
-          border: 1px solid #eee6d8;
-          padding: 28px 21px;
-          border-radius: 7px;
-          transition: .35s ease;
-          position: relative;
-          overflow: hidden;
+          border: 1px solid #eee4d6;
+          padding: 23px 19px;
+          border-radius: 9px;
+          transition: .3s;
         }
 
-        .about-treatment-card::before {
-          content: "";
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 0;
-          height: 3px;
-          background: #bd985b;
-          transition: .35s ease;
+        .about-treatment:hover {
+          transform: translateY(-7px);
+          box-shadow: 0 12px 28px #6b4b2418;
+          border-color: #c6a16b;
         }
-
-        .about-treatment-card:hover {
-          transform: translateY(-8px);
-          box-shadow: 0 14px 35px rgba(0,0,0,.08);
-          border-color: #d5bb8d;
-        }
-
-        .about-treatment-card:hover::before { width: 100%; }
 
         .about-treatment-icon {
-          font-size: 28px;
-          color: #b38b4d;
-          display: block;
-          margin-bottom: 18px;
+          font-size: 27px;
+          margin-bottom: 15px;
         }
 
-        .about-treatment-card h3 {
-          font-family: Georgia, serif;
-          font-size: 19px;
-          font-weight: 500;
-          margin: 0 0 12px;
-          color: #29251f;
+        .about-treatment h3 {
+          font-size: 15px;
+          margin-bottom: 9px;
         }
 
-        .about-treatment-card p {
-          color: #777168;
-          font-size: 13px;
+        .about-treatment p {
+          font-size: 12px;
+          color: #777067;
           line-height: 1.8;
-          margin: 0;
-        }
-
-        .about-features {
-          background: #11100e;
-          color: white;
-          padding: 80px 25px;
-          text-align: center;
-        }
-
-        .about-features h2 { color: white; }
-
-        .about-feature-grid {
-          display: grid;
-          grid-template-columns: repeat(3,1fr);
-          gap: 35px;
-          max-width: 1100px;
-          margin: 45px auto 0;
-          text-align: left;
-        }
-
-        .about-feature {
-          border-top: 1px solid #8e713e;
-          padding-top: 24px;
-        }
-
-        .about-feature-number {
-          color: #d4b477;
-          font-size: 14px;
-          letter-spacing: 2px;
-        }
-
-        .about-feature h3 {
-          color: #e1c58c;
-          font-family: Georgia, serif;
-          font-size: 22px;
-          font-weight: 500;
-          margin: 18px 0 12px;
-        }
-
-        .about-feature p {
-          color: #bcb7ad;
-          line-height: 1.8;
-          font-size: 14px;
         }
 
         .about-contact {
-          padding: 85px 20px;
+          padding: 55px 20px;
+          background: #f3eadc;
           text-align: center;
-          background: linear-gradient(120deg,#f8f5ed,#fff);
         }
 
         .about-contact h2 {
           font-family: Georgia, serif;
-          font-size: clamp(30px,4vw,42px);
+          font-size: clamp(26px, 4vw, 37px);
           font-weight: 500;
-          color: #28231b;
-          margin: 15px 0;
+          margin-bottom: 12px;
         }
 
         .about-contact p {
-          color: #6f695f;
+          color: #71675b;
           line-height: 1.8;
+          font-size: 14px;
         }
 
-        .about-phone {
-          display: block;
-          margin: 22px 0;
-          font-size: 23px;
-          color: #9a743c;
-          font-weight: bold;
-          text-decoration: none;
+        .about-contact-buttons {
+          display: flex;
+          justify-content: center;
+          gap: 13px;
+          flex-wrap: wrap;
+          margin-top: 23px;
         }
 
-        @media(max-width:900px) {
-          .about-treatment-grid { grid-template-columns: repeat(2,1fr); }
-          .about-doctor-grid { gap: 35px; }
+        .about-reveal {
+          animation: aboutReveal .9s ease both;
         }
 
-        @media(max-width:700px) {
-          .about-hero { min-height: 420px; padding: 70px 20px; }
-          .about-hero p { font-size: 15px; }
-          .about-container { padding: 60px 22px; }
-          .about-doctor-grid { grid-template-columns: 1fr; }
-          .about-doctor-visual { min-height: 300px; }
-          .about-treatment-grid { grid-template-columns: 1fr; }
-          .about-feature-grid { grid-template-columns: 1fr; gap: 25px; }
-          .about-clinic-inner { padding: 60px 22px; }
-          .about-treatments { padding: 60px 20px; }
-          .about-features { padding: 60px 22px; }
-          .about-contact { padding: 60px 20px; }
+        @keyframes aboutReveal {
+          from { opacity: 0; transform: translateY(25px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
-        @media(prefers-reduced-motion:reduce) {
-          .about-page *, .about-page *::before, .about-page *::after {
+        @keyframes aboutFloat {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+
+        @media(max-width: 850px) {
+          .about-hero-grid { gap: 30px; }
+          .about-photo { height: 320px; }
+          .about-treatment-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media(max-width: 600px) {
+          .about-wrap { padding-left: 18px; padding-right: 18px; }
+          .about-hero { padding: 48px 0; }
+          .about-hero-grid { grid-template-columns: 1fr; }
+          .about-hero-copy { text-align: center; }
+          .about-hero p { margin: auto; }
+          .about-buttons { justify-content: center; }
+          .about-photo-frame { max-width: 280px; margin-top: 15px; }
+          .about-photo { height: 285px; }
+          .about-photo-label { left: -10px; }
+          .about-intro, .about-treatments { padding-top: 55px; padding-bottom: 55px; }
+          .about-doctor-card { grid-template-columns: 1fr; padding: 20px; }
+          .about-features { grid-template-columns: 1fr; }
+          .about-treatment-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+          .about-treatment { padding: 17px 13px; }
+          .about-treatment h3 { font-size: 13px; }
+          .about-treatment p { font-size: 11px; }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+          .about-page *, .about-page *:before {
             animation: none !important;
             transition: none !important;
           }
@@ -487,144 +413,114 @@ export default function About() {
       `}</style>
 
       <main className="about-page">
-
-        {/* HERO */}
         <section className="about-hero">
-          <div className="about-hero-inner">
-            <span className="about-tag">WELCOME TO OUR CLINIC</span>
-
-            <h1>
-              Healthy Skin,<br />
-              <span>Beautiful You!</span>
-            </h1>
-
-            <p>
-              Dr. Hemlata Skin Clinic
-              <br />
-              Skin • Hair • Nail Care ka Complete Solution Under One Roof.
-              Advanced Treatments with Personalized Care.
-            </p>
-
-            <div className="about-hero-buttons">
-              <a href="/contact" className="about-btn about-btn-gold">
-                Book Appointment →
-              </a>
-              <a href="#about-doctor" className="about-btn about-btn-outline">
-                Know Our Doctor
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* DOCTOR INTRODUCTION */}
-        <section className="about-container" id="about-doctor">
-          <div className="about-doctor-grid">
-
-            <div className="about-doctor-visual">
-              <div className="about-doctor-placeholder">
-                <strong>Dr. Hemlata Yadav</strong>
-                <span>SKIN • HAIR • NAIL CARE</span>
+          <div className="about-wrap about-hero-grid">
+            <div className="about-hero-copy about-reveal">
+              <span className="about-eyebrow">DR. HEMLATA YADAV SKIN & HAIR CLINIC</span>
+              <h1>Healthy Skin.<br /><span>Beautiful You.</span></h1>
+              <p>
+                Skin, Hair & Nail Care ka Complete Solution Under One Roof.
+                Personalized consultation and treatment options with attention
+                to your individual needs.
+              </p>
+              <div className="about-buttons">
+                <a className="about-btn" href="https://wa.me/919518018198">
+                  Book Consultation
+                </a>
+                <a className="about-btn about-btn-outline" href="tel:+919518018198">
+                  Call Clinic
+                </a>
               </div>
             </div>
 
-            <div className="about-doctor-content">
-              <span className="about-section-label">
-                MEET YOUR DOCTOR
-              </span>
-
-              <h2>Dr. Hemlata Yadav</h2>
-              <h3>BAMS • CADC</h3>
-
-              <div className="about-doctor-line"></div>
-
-              <p>
-                Welcome to Dr. Hemlata Skin Clinic, where skin,
-                hair and nail care are approached with individual
-                attention and personalized guidance.
-              </p>
-
-              <p>
-                Dr. Hemlata Yadav focuses on understanding each
-                patient's concerns and discussing suitable care
-                options according to their needs.
-              </p>
-
-              <p>
-                From everyday skin concerns to aesthetic treatment
-                options, our aim is to help you make informed
-                decisions about your skin and hair care journey.
-              </p>
-
-              <a href="/contact" className="about-btn about-btn-gold">
-                Connect With Us →
-              </a>
+            <div className="about-photo-frame">
+              <img
+                className="about-photo"
+                src="/doctor-photo.png"
+                alt="Dr. Hemlata Yadav"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+              <div className="about-photo-label">
+                <strong>Dr. Hemlata Yadav</strong>
+                Skin & Hair Care
+              </div>
             </div>
-
           </div>
         </section>
 
-        {/* ABOUT CLINIC */}
-        <section className="about-clinic">
-          <div className="about-clinic-inner">
-            <span className="about-section-label">
-              ABOUT OUR CLINIC
-            </span>
-
-            <h2>Care, Confidence & Healthy Skin</h2>
-
+        <section className="about-intro about-wrap">
+          <div className="about-section-title">
+            <span>MEET YOUR DOCTOR</span>
+            <h2>About Dr. Hemlata Yadav</h2>
             <p>
-              Dr. Hemlata Skin Clinic is dedicated to skin, hair
-              and nail care. We bring different consultation and
-              aesthetic treatment options together under one roof.
-              Our approach focuses on understanding your concerns,
-              providing personalized guidance and helping you
-              explore suitable treatment options.
+              A welcoming clinic experience focused on understanding your
+              skin, hair and nail care concerns.
             </p>
+          </div>
 
-            <div className="about-clinic-highlight">
-              Healthy Skin, Happy You! 💖
+          <div className="about-doctor-card about-reveal">
+            <div className="about-doctor-mark">
+              <span>✧</span>
+              <strong>Dr. Hemlata Yadav</strong>
+              <small>Skin & Hair Care Clinic</small>
+            </div>
+            <div className="about-doctor-info">
+              <span className="about-eyebrow">YOUR CARE, OUR PRIORITY</span>
+              <h3>Personalized Care With Attention</h3>
+              <span className="about-qualification">BAMS • CADC</span>
+              <p>
+                Dr. Hemlata Yadav welcomes patients with skin, hair and nail
+                care concerns. The clinic focuses on understanding individual
+                concerns, discussing suitable treatment options and guiding
+                patients through their consultation journey.
+              </p>
+              <p>
+                Every person is different. A consultation helps identify
+                appropriate care options according to individual needs.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* TREATMENTS */}
-        <section className="about-treatments">
-          <span className="about-section-label">
-            OUR SERVICES
-          </span>
+        <section className="about-clinic">
+          <div className="about-wrap">
+            <div className="about-section-title">
+              <span>OUR CLINIC</span>
+              <h2>Care Under One Roof</h2>
+              <p>
+                Dr. Hemlata Skin Clinic offers a range of skin, hair and nail
+                care consultation and treatment options.
+              </p>
+            </div>
 
-          <h2>Complete Skin, Hair & Nail Care</h2>
+            <div className="about-features">
+              {features.map((item) => (
+                <div className="about-feature" key={item[0]}>
+                  <span>{item[0]}</span>
+                  <h3>{item[1]}</h3>
+                  <p>{item[2]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-          <p className="about-treatment-intro">
-            Explore our range of skin and hair care consultations
-            and aesthetic treatment options.
-          </p>
+        <section className="about-treatments about-wrap">
+          <div className="about-section-title">
+            <span>OUR TREATMENT OPTIONS</span>
+            <h2>Skin, Hair & Nail Care</h2>
+            <p>
+              Explore the services available at the clinic. Suitable options
+              can be discussed during consultation.
+            </p>
+          </div>
 
           <div className="about-treatment-grid">
-            {treatments.map((item, index) => (
-              <div className="about-treatment-card" key={item.title}>
-                <span className="about-treatment-icon">
-                  {item.icon}
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* WHY OUR CLINIC */}
-        <section className="about-features">
-          <span className="about-section-label">
-            THE CLINIC EXPERIENCE
-          </span>
-
-          <h2>Your Care, Our Focus</h2>
-
-          <div className="about-feature-grid">
-            {features.map((item) => (
-              <div className="about-feature" key={item[0]}>
-                <span className="about-feature-number">{item[0]}</span>
+            {treatments.map((item) => (
+              <div className="about-treatment" key={item[1]}>
+                <div className="about-treatment-icon">{item[0]}</div>
                 <h3>{item[1]}</h3>
                 <p>{item[2]}</p>
               </div>
@@ -632,33 +528,24 @@ export default function About() {
           </div>
         </section>
 
-        {/* CONTACT */}
         <section className="about-contact">
-          <span className="about-section-label">
-            YOUR SKIN CARE JOURNEY STARTS HERE
-          </span>
-
-          <h2>Healthy Skin, Happy You!</h2>
-
-          <p>
-            Connect with Dr. Hemlata Skin Clinic for
-            skin, hair and nail care consultation.
-          </p>
-
-          <a className="about-phone" href="tel:+919518018198">
-            +91 95180 18198
-          </a>
-
-          <a
-            href="https://wa.me/919518018198"
-            target="_blank"
-            rel="noreferrer"
-            className="about-btn about-btn-gold"
-          >
-            WhatsApp Us →
-          </a>
+          <div className="about-wrap">
+            <span className="about-eyebrow">WE ARE HERE TO HELP</span>
+            <h2>Healthy Skin, Happy You!</h2>
+            <p>
+              Have a skin or hair care concern? Contact the clinic to enquire
+              about a consultation.
+            </p>
+            <div className="about-contact-buttons">
+              <a className="about-btn" href="tel:+919518018198">
+                Call: +91 95180 18198
+              </a>
+              <a className="about-btn" href="https://wa.me/919518018198">
+                WhatsApp Us
+              </a>
+            </div>
+          </div>
         </section>
-
       </main>
     </>
   );
