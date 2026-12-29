@@ -11,6 +11,7 @@ import AcneCare from "./pages/services/AcneCare.jsx";
 import ServiceDetails from "./pages/services/ServiceDetails.jsx";
 import Blog from "./pages/Blog.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
+import MachineDetails from "./pages/MachineDetails.jsx";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
