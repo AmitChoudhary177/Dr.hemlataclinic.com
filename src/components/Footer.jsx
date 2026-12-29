@@ -2,16 +2,7 @@
 import React from "react";
 
 export default function Footer() {
-  const services = [
-    ["Acne & Pimple Care", "/services/acne-care"],
-    ["Pigmentation Care", "/services/pigmentation-care"],
-    ["Hair Fall Treatment", "/services/hair-fall"],
-    ["Laser Treatments", "/services/laser-treatments"],
-    ["Chemical Peels", "/services/chemical-peels"],
-    ["PRP & Anti-Aging", "/services/prp-anti-aging"]
-  ];
-
-  const links = [
+  const quickLinks = [
     ["Home", "/"],
     ["About Us", "/about"],
     ["Our Services", "/services"],
@@ -21,151 +12,452 @@ export default function Footer() {
     ["Contact Us", "/contact"]
   ];
 
+  const services = [
+    ["Acne & Pimple Care", "/services/acne-care"],
+    ["Pigmentation Care", "/services/pigmentation"],
+    ["Hair Fall Care", "/services/hair-fall"],
+    ["Chemical Peels", "/services/chemical-peels"],
+    ["Laser Treatments", "/services/laser-treatments"],
+    ["Nail Care", "/services/nail-care"]
+  ];
+
+  const socialLinks = [
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/dr._hemlata_yadav/",
+      className: "instagram",
+      icon: <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg>
+    },
+    {
+      name: "Facebook",
+      url: "https://www.facebook.com/",
+      className: "facebook",
+      icon: <svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5C17.3 1.3 16.2 1.2 15 1.2c-3.3 0-5 2-5 5.3V9H7v4h3v8z" fill="currentColor" stroke="none"/></svg>
+    },
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/",
+      className: "linkedin",
+      icon: <svg viewBox="0 0 24 24"><path d="M5 9v11M5 4.5v.1M10 20v-6.5c0-2 1.2-3.5 3.3-3.5s3.2 1.5 3.2 3.5V20"/><circle cx="5" cy="4.5" r="1" fill="currentColor" stroke="none"/></svg>
+    },
+    {
+      name: "Telegram",
+      url: "https://t.me/YourTelegramUsername",
+      className: "telegram",
+      icon: <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-8-8-4z"/><path d="M22 2 11 14"/></svg>
+    }
+  ];
+
+  const handleNewsletter = (e) => {
+    e.preventDefault();
+    alert("Newsletter signup abhi email service se connect nahi hai.");
+  };
+
   return (
     <>
       <style>{`
-        .clinic-footer, .clinic-footer * { box-sizing: border-box; }
+        .clinic-footer,
+        .clinic-footer * {
+          box-sizing: border-box;
+        }
+
         .clinic-footer {
-          background: #111; color: #ddd;
-          font-family: Arial,sans-serif;
-          border-top: 2px solid #b99550;
+          background: #090909;
+          color: #ddd;
+          font-family: Arial, sans-serif;
+          border-top: 2px solid #c49a4a;
         }
+
         .footer-main {
-          max-width: 1250px; margin: auto; padding: 65px 25px 45px;
-          display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.25fr;
-          gap: 38px;
+          max-width: 1400px;
+          margin: auto;
+          padding: 75px 35px 55px;
+          display: grid;
+          grid-template-columns: 1.35fr 1fr 1fr 1.25fr;
+          gap: 45px;
         }
+
         .footer-logo {
-          width: 72px; height: 72px; object-fit: contain;
-          background: white; border-radius: 50%; padding: 4px;
-          border: 1px solid #c9a45c; margin-bottom: 15px;
+          width: 115px;
+          height: 85px;
+          object-fit: contain;
+          display: block;
+          margin-bottom: 18px;
         }
+
+        .footer-brand-name {
+          color: #e5c16e;
+          font-family: 'Cormorant Garamond', serif;
+          font-size: 27px;
+          margin-bottom: 12px;
+        }
+
         .footer-heading {
-          color: #d8b66e; font-size: 17px; margin-bottom: 20px;
-          position: relative; padding-bottom: 12px;
+          color: #e5c16e;
+          font-family: 'Cormorant Garamond', serif;
+          font-size: 23px;
+          margin-bottom: 25px;
+          position: relative;
+          padding-bottom: 12px;
         }
+
         .footer-heading:after {
-          content: ""; position: absolute; bottom: 0; left: 0;
-          width: 42px; height: 2px; background: #c5a15b;
+          content: "";
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 45px;
+          height: 2px;
+          background: #c49a4a;
         }
-        .footer-description { color: #aaa; line-height: 1.8; font-size: 13px; }
-        .footer-list { list-style: none; padding: 0; margin: 0; }
-        .footer-list li { margin: 0 0 12px; }
+
+        .footer-description {
+          color: #aaa;
+          line-height: 1.9;
+          font-size: 13px;
+          margin-bottom: 20px;
+        }
+
+        .footer-contact {
+          color: #aaa;
+          font-size: 13px;
+          line-height: 2.2;
+        }
+
+        .footer-contact a {
+          color: #d6b66f;
+          text-decoration: none;
+        }
+
+        .footer-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+
+        .footer-list li {
+          margin-bottom: 15px;
+        }
+
         .footer-list a {
-          color: #bbb; text-decoration: none; font-size: 13px;
-          transition: .25s; display: inline-block;
+          color: #aaa;
+          text-decoration: none;
+          font-size: 13px;
+          transition: .3s;
+          display: inline-block;
         }
-        .footer-list a:hover { color: #d8b66e; transform: translateX(5px); }
-        .footer-contact { color: #bbb; font-size: 13px; line-height: 2; }
-        .footer-contact a { color: #d8b66e; text-decoration: none; }
-        .newsletter-form { display: flex; margin-top: 16px; }
+
+        .footer-list a:hover {
+          color: #e5c16e;
+          transform: translateX(5px);
+        }
+
+        /* SOCIAL LINKS */
+
+        .footer-social-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 13px;
+        }
+
+        .footer-social-link {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 10px;
+          background: #151515;
+          border: 1px solid #302719;
+          border-radius: 6px;
+          color: #ddd;
+          text-decoration: none;
+          font-size: 12px;
+          transition: .3s;
+        }
+
+        .footer-social-link svg {
+          width: 20px;
+          height: 20px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          flex-shrink: 0;
+        }
+
+        .footer-social-link.instagram svg {
+          color: #e4408d;
+        }
+
+        .footer-social-link.facebook svg {
+          color: #1877f2;
+        }
+
+        .footer-social-link.linkedin svg {
+          color: #0a9eea;
+        }
+
+        .footer-social-link.telegram svg {
+          color: #27a9e0;
+        }
+
+        .footer-social-link:hover {
+          transform: translateY(-4px);
+          border-color: #c49a4a;
+          background: #201b12;
+        }
+
+        /* NEWSLETTER */
+
+        .newsletter-box {
+          background: linear-gradient(145deg, #19150e, #111);
+          border: 1px solid rgba(214,164,73,.35);
+          padding: 23px;
+          border-radius: 7px;
+        }
+
+        .newsletter-box h4 {
+          color: #e5c16e;
+          font-family: 'Cormorant Garamond', serif;
+          font-size: 23px;
+          margin-bottom: 10px;
+        }
+
+        .newsletter-box p {
+          color: #aaa;
+          font-size: 12px;
+          line-height: 1.8;
+          margin-bottom: 18px;
+        }
+
+        .newsletter-form {
+          display: flex;
+          width: 100%;
+        }
+
         .newsletter-form input {
-          width: 100%; min-width: 0; padding: 13px;
-          background: #202020; color: white; border: 1px solid #494033;
-          border-radius: 6px 0 0 6px; outline: none;
+          width: 100%;
+          min-width: 0;
+          padding: 13px 10px;
+          background: #222;
+          color: white;
+          border: 1px solid #51432c;
+          border-right: 0;
+          outline: none;
+          border-radius: 4px 0 0 4px;
+          font-size: 12px;
         }
+
         .newsletter-form button {
-          border: 0; background: #c5a15b; color: #111;
-          font-weight: 700; padding: 0 14px; cursor: pointer;
-          border-radius: 0 6px 6px 0;
+          border: 0;
+          background: #d6b66f;
+          color: #111;
+          font-weight: 700;
+          padding: 0 15px;
+          cursor: pointer;
+          border-radius: 0 4px 4px 0;
+          transition: .3s;
         }
-        .newsletter-form button:hover { background: #e5c783; }
-        .footer-socials { display: flex; gap: 10px; margin-top: 22px; }
-        .footer-socials a {
-          width: 37px; height: 37px; display: grid; place-items: center;
-          border: 1px solid #806b43; border-radius: 50%;
-          color: #d8b66e; text-decoration: none; font-weight: bold;
-          font-size: 13px; transition: .3s;
+
+        .newsletter-form button:hover {
+          background: #f4d58a;
         }
-        .footer-socials a:hover {
-          background: #c5a15b; color: #111; transform: translateY(-5px);
-        }
+
         .footer-bottom {
-          border-top: 1px solid #393126; padding: 20px 25px;
-          text-align: center; color: #888; font-size: 12px;
+          border-top: 1px solid #302719;
+          padding: 22px 20px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          flex-wrap: wrap;
+          max-width: 1400px;
+          margin: auto;
         }
-        .footer-bottom span { color: #d8b66e; }
-        @media(max-width: 900px) {
-          .footer-main { grid-template-columns: 1fr 1fr; }
+
+        .footer-bottom p {
+          color: #888;
+          font-size: 11px;
         }
-        @media(max-width: 550px) {
-          .footer-main { grid-template-columns: 1fr; padding: 45px 22px; gap: 30px; }
+
+        .footer-bottom span {
+          color: #d6b66f;
+        }
+
+        .footer-bottom a {
+          color: #d6b66f;
+          text-decoration: none;
+        }
+
+        @media(max-width: 1050px) {
+          .footer-main {
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+          }
+        }
+
+        @media(max-width: 600px) {
+          .footer-main {
+            grid-template-columns: 1fr;
+            padding: 50px 22px;
+            gap: 35px;
+          }
+
+          .footer-bottom {
+            flex-direction: column;
+            text-align: center;
+          }
         }
       `}</style>
 
       <footer className="clinic-footer">
+
         <div className="footer-main">
+
+          {/* COLUMN 1 - BRAND */}
 
           <div>
             <img
-              src="/download%20(1).jpg"
-              alt="Dr. Hemlata Skin Clinic Logo"
+              src="/clinic-logo.webp"
+              alt="Dr. Hemlata Skin Clinic"
               className="footer-logo"
             />
-            <h3 className="footer-heading">Dr. Hemlata Skin Clinic</h3>
+
+            <h3 className="footer-brand-name">
+              Dr. Hemlata Skin Clinic
+            </h3>
+
             <p className="footer-description">
-              Your care matters. Explore skin, hair and nail care services
-              with a focus on personalised consultation and treatment plans.
-              Healthy Skin, Happy You!
+              Your trusted destination for skin, hair and nail care.
+              We focus on personalised consultations and suitable
+              treatment plans for your individual needs.
             </p>
-            <div className="footer-socials">
-              <a href="https://www.instagram.com/dr._hemlata_yadav/"
-                 target="_blank" rel="noreferrer" aria-label="Instagram">IG</a>
-              <a href="https://www.facebook.com/"
-                 target="_blank" rel="noreferrer" aria-label="Facebook">f</a>
-              <a href="https://www.youtube.com/"
-                 target="_blank" rel="noreferrer" aria-label="YouTube">▶</a>
+
+            <div className="footer-contact">
+              <div>📍 Ateli Mandi, Haryana 123021</div>
+              <div>
+                ☎ <a href="tel:+919518018198">+91 95180 18198</a>
+              </div>
+              <div>
+                ✉ <a href="mailto:yourclinic@email.com">
+                  Contact the Clinic
+                </a>
+              </div>
+              <div>
+                <a href="https://drhemlatacliniccom.netlify.app/">
+                  Visit Our Website
+                </a>
+              </div>
             </div>
           </div>
+
+          {/* COLUMN 2 - QUICK LINKS */}
 
           <div>
             <h3 className="footer-heading">Quick Links</h3>
+
             <ul className="footer-list">
-              {links.map(([name, url]) => (
-                <li key={name}><a href={url}>{name}</a></li>
+              {quickLinks.map(([name, url]) => (
+                <li key={name}>
+                  <a href={url}>{name}</a>
+                </li>
               ))}
             </ul>
           </div>
 
+          {/* COLUMN 3 - SOCIAL + SERVICES */}
+
           <div>
-            <h3 className="footer-heading">Our Services</h3>
+            <h3 className="footer-heading">Connect With Us</h3>
+
+            <div className="footer-social-grid">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  className={`footer-social-link ${social.className}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {social.icon}
+                  {social.name}
+                </a>
+              ))}
+            </div>
+
+            <h3 className="footer-heading" style={{marginTop: 30}}>
+              Popular Services
+            </h3>
+
             <ul className="footer-list">
               {services.map(([name, url]) => (
-                <li key={name}><a href={url}>{name}</a></li>
+                <li key={name}>
+                  <a href={url}>{name}</a>
+                </li>
               ))}
             </ul>
           </div>
 
-          <div>
-            <h3 className="footer-heading">Newsletter</h3>
-            <p className="footer-description">
-              Get clinic updates, skincare tips and news in your inbox.
-            </p>
-            <form className="newsletter-form" onSubmit={(e) => {
-              e.preventDefault();
-              alert("Newsletter form abhi email service se connect nahi hai.");
-            }}>
-              <input type="email" placeholder="Enter your email" required />
-              <button type="submit">Join</button>
-            </form>
+          {/* COLUMN 4 - NEWSLETTER */}
 
-            <h3 className="footer-heading" style={{marginTop: 28}}>
-              Contact Us
-            </h3>
-            <div className="footer-contact">
-              <div>Ateli Mandi, Haryana 123021</div>
-              <div><a href="tel:+919518018198">+91 95180 18198</a></div>
-              <div><a href="https://wa.me/919518018198"
-                target="_blank" rel="noreferrer">WhatsApp Us</a></div>
+          <div>
+            <h3 className="footer-heading">Stay Connected</h3>
+
+            <div className="newsletter-box">
+              <h4>Join Our Newsletter</h4>
+
+              <p>
+                Subscribe for skincare tips, clinic updates,
+                latest information and helpful articles.
+              </p>
+
+              <form
+                className="newsletter-form"
+                onSubmit={handleNewsletter}
+              >
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  aria-label="Your email address"
+                  required
+                />
+
+                <button type="submit">
+                  Join
+                </button>
+              </form>
             </div>
+
+            <p className="footer-description" style={{marginTop: 20}}>
+              For appointments and enquiries, contact our clinic directly.
+            </p>
+
+            <a
+              href="https://wa.me/919518018198"
+              target="_blank"
+              rel="noreferrer"
+              className="footer-social-link"
+              style={{display: "inline-flex"}}
+            >
+              Chat on WhatsApp
+            </a>
           </div>
 
         </div>
 
+        {/* COPYRIGHT */}
+
         <div className="footer-bottom">
-          © {new Date().getFullYear()} <span>Dr. Hemlata Skin Clinic</span>.
-          All Rights Reserved.
+          <p>
+            © {new Date().getFullYear()} <span>Dr. Hemlata Skin Clinic</span>.
+            All Rights Reserved.
+          </p>
+
+          <p>
+            Designed with care | <a href="/">Dr. Hemlata Clinic</a>
+          </p>
         </div>
+
       </footer>
     </>
   );
