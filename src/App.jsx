@@ -12,6 +12,7 @@ import ServiceDetails from "./pages/services/ServiceDetails.jsx";
 import Blog from "./pages/Blog.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
 import MachineDetails from "./pages/MachineDetails.jsx";
+import Contact from "./pages/Contact.jsx";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
