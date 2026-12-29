@@ -6,6 +6,9 @@ import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Services from "./pages/Services.jsx";
 import AcneCare from "./pages/services/AcneCare.jsx";
+import Blog from "./pages/Blog.jsx";
+import Portfolio from "./pages/Portfolio.jsx";
+
 
 export default function App() {
   const path = window.location.pathname;
